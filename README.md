@@ -21,7 +21,7 @@ https://github.com/hayashiii-ghub/minim
 
 Cloudflareの本番構成は `minim.shigoto.dev` → `minim-site` です。mode省略・`preview`は独自ドメインを持たない `minim-site-preview`、明示した `production`だけが本番Workerと独自ドメインを対象にします。既存の `bun run build` が作る `site/dist/` を配信します。
 
-Node.js 26.13.1（`.node-version`）/ Bun 1.4.5（`.bun-version`・`packageManager`）と、Docker Composeの `dev`（[`compose.yaml`](compose.yaml)、image `dev-environment:0.3.0`。作り方は `hayashiii-ghub/dotfiles` の `dev-environment/`）を使います。cf 1.0.0-rc.5とWrangler 4.168.0は `package.json` と `bun.lock` で固定しています。Docker Desktopを起動し、リポジトリのルートから実行します。
+Node.js 26.13.1（`.node-version`）/ Bun 1.4.5（`.bun-version`・`packageManager`）と、Docker Composeの `dev`（[`compose.yaml`](compose.yaml)、image `dev-environment:0.4.1`。作り方は `hayashiii-ghub/dotfiles` の `dev-environment/`）を使います。cf 1.0.0-rc.6とWrangler 4.168.0は `package.json` と `bun.lock` で固定しています。Docker Desktopを起動し、リポジトリのルートから実行します。
 
 ```sh
 docker compose run --rm dev bun install --frozen-lockfile
@@ -40,6 +40,6 @@ docker compose run --rm --service-ports dev bun run cf:dev
 | プレビュー | `docker compose run --rm dev bun run cf:build` | `docker compose run --rm dev node node_modules/cf/bin/cf deploy --prebuilt --worker minim-site-preview` |
 | 本番 | `docker compose run --rm dev bun run cf:build:production` | `docker compose run --rm dev node node_modules/cf/bin/cf deploy --prebuilt --mode production --worker minim-site` |
 
-両modeは同じ `.cloudflare/output/` を上書きするため、公開直前に対象のmodeで再buildし、`config.json` の `buildContext.mode` と `worker.config.json` のWorker名・独自ドメインを確認します。cf 1.0.0-rc.5は明示したmodeの不一致を拒否しますが、省略時はBuild Outputのmodeをそのまま使うため、公開時は上の `--worker` も明示します。本番の公開は独自ドメインの設定も適用するため、Cloudflare DNSの有効化と既存レコード・証明書の状態を確認してから実行します。
+両modeは同じ `.cloudflare/output/` を上書きするため、公開直前に対象のmodeで再buildし、`config.json` の `buildContext.mode` と `worker.config.json` のWorker名・独自ドメインを確認します。cfは明示したmodeの不一致を拒否しますが、省略時はBuild Outputのmodeをそのまま使うため、公開時は上の `--worker` も明示します。本番の公開は独自ドメインの設定も適用するため、Cloudflare DNSの有効化と既存レコード・証明書の状態を確認してから実行します。
 
 Cloudflare Buildsの自動公開は `main` だけを対象にし、ルート `/` で実行します。Node.jsとBunは `.node-version` と `packageManager` から決まる（26.13.1・1.4.5）ので、ダッシュボードに `NODE_VERSION` / `BUN_VERSION` を置きません。buildは `bun run check && bun run test && bun run cf:build:production`、deployは `node node_modules/cf/bin/cf deploy --prebuilt --mode production --worker minim-site` です。接続だけで有効化済みとは扱わず、trigger設定と実行結果を確認します。
