@@ -1,0 +1,15 @@
+# 依存導入・生成・検査・サイトのbuildだけを container で行う。AI・Git・gh・cf の認証と公開は Mac で行う
+services:
+  dev:
+    image: dev-environment:0.3.0
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+      - home:/home/node
+    ports:
+      - "127.0.0.1:8793:8793"
+
+volumes:
+  node_modules: {}
+  home: {}
