@@ -2,12 +2,10 @@
   "name": "minim",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
   "scripts": {
     "generate": "bun scripts/generate.ts",
-    "typecheck": "tsc --noEmit",
-    "check": "bun scripts/generate.ts --check && bun run typecheck",
-    "test": "bun test",
+    "check": "bun scripts/generate.ts --check && vp check",
+    "test": "vp test run",
     "dev": "node node_modules/cf/bin/cf dev",
     "build": "node node_modules/cf/bin/cf build",
     "cf:build:production": "node node_modules/cf/bin/cf build --mode production",
@@ -22,10 +20,11 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0"
   },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  },
   "engines": {
     "bun": "1.4.5"
   },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
-  }
+  "packageManager": "bun@1.4.5"
 }

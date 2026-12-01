@@ -50,11 +50,11 @@ updates:
       minor-and-patch:
         applies-to: version-updates
         patterns:
-          - '*'
+          - "*"
         update-types:
           - minor
           - patch
       security-updates:
         applies-to: security-updates
         patterns:
-          - '*'
+          - "*"
