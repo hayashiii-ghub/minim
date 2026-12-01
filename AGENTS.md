@@ -20,10 +20,10 @@ codex plugin add minim@minim
 ## 開発・公開
 
 - 本文の正本は `minim.md`。平易な約束だけを短く保ち、専門スキルや作業手順を足さない。
-- 配布情報はAgent Plugins形式の `plugin.json` が正本。`extensions.com.openai.codex` は生成時に取り出し、クライアントの直接対応を前提にしない。
-- 接続は `adapters/codex/hooks/`、生成は `scripts/generate.ts` で編集する。`dist/` と `.agents/plugins/marketplace.json` は直接編集しない。
-- READMEのDocker Compose `dev`（Node 26.13.1 / Bun 1.4.5、`docker compose run --rm dev …`）で実行する。`bun install --frozen-lockfile` の後、変更時は `bun run generate`、`bun run check`、`bun run test`、`bun run build`。
+- 配布情報はAgent Plugins形式の `plugin.json` が正本。`extensions.com.openai.codex` は生成時に取り出し、クライアントの直接対応を前提にしない。接続は `adapters/codex/hooks/`、生成は `scripts/generate.ts` で編集し、`dist/` と `.agents/plugins/marketplace.json` は直接編集しない。
+- サイトは `site/index.html` の静的HTML。本文は `minim.md`、公開URLは `plugin.json` の `homepage` に揃える。
+- 依存・生成・検査・build・cfはDocker Composeの `dev` で実行する（`docker compose run --rm dev bun install --frozen-lockfile` から始める。Nodeは `.node-version`、Bunは `packageManager`、cfとWranglerは `package.json` で固定）。変更後は `bun run generate`、`bun run check`、`bun run test`、`bun run build`。確認用サーバー（`bun run dev` / `cf:dev`、後者は `--service-ports`）は終了後に止める。
 - 配布物・サイト本文の一致、フックの本文伝達、Cursorの旧登録保護、公開URLと配信を確認する。
-- サイトは `site/index.html` の静的HTML。本文は `minim.md`、公開URLは `plugin.json` の `homepage` に揃える。`bun run dev` で確認し、終了後に停止する。
-- CFはmode省略・`preview`で独自ドメインなしの `minim-site-preview`、明示した `production`で `minim-site` と `minim.shigoto.dev`。それ以外は拒否する。DNS・TLS・公開URLを確認するまで切替完了と扱わない。`wrangler.config.ts` の `assetsDirectory` は生成先 `site/dist` を保ち、ソースの `site/` を配信しない。
-- 依存・生成・検査・build・cfの実行はcontainerで行う（`cf:dev` は `--service-ports` を付ける）。cfのログインはこの案件の `home` volumeだけに置く。公開は `docker compose run --rm dev node node_modules/cf/bin/cf deploy --prebuilt --worker minim-site-preview`、本番は `--mode production --worker minim-site` を明示する。本番の公開は独自ドメインも適用するため、DNS有効化と既存レコード・証明書の状態を先に確認する。mode間で同じBuild Outputを上書きするため、公開前に対象modeを再buildする。`cf deploy` が既存のBun buildを実行するとは扱わない。
+- Cloudflareはmode省略・`preview` で独自ドメインなしの `minim-site-preview`、`production` で `minim-site` と `minim.shigoto.dev`（本番だけworkers.devを閉じる）。`wrangler.config.ts` の `assetsDirectory` は生成先 `site/dist` を保つ。
+- 本番は `main` へのマージでWorkers Buildsが公開する（build `bun run check && bun run test && bun run cf:build:production`、deploy `node node_modules/cf/bin/cf deploy --prebuilt --mode production --worker minim-site`。版はダッシュボードに置かない）。
+- 手動公開は対象modeで再buildしてから `docker compose run --rm dev node node_modules/cf/bin/cf deploy --prebuilt [--mode production] --worker <Worker名>`。両modeは `.cloudflare/output/` を共有し、`--mode` 省略時はBuild Outputのmodeが使われるため、`--worker` を必ず明示する。本番は独自ドメインも適用するので、DNS・証明書の状態を先に確認する。cfのログインはこの案件の `home` volumeだけに置く。
