@@ -16,16 +16,3 @@ https://github.com/hayashiii-ghub/minim
 
 更新・解除もエージェントに頼めます。手順は[AGENTS.md](AGENTS.md)。
 返答はモデルや他の指示にも左右されます。
-
-## 開発
-
-Docker Desktopを起動し、リポジトリのルートでDocker Composeの `dev`（[`compose.yaml`](compose.yaml)）から実行します。
-
-```sh
-docker compose run --rm dev bun install --frozen-lockfile
-docker compose run --rm dev bun run check
-docker compose run --rm dev bun run test
-docker compose run --rm --service-ports dev bun run cf:dev   # http://localhost:8793
-```
-
-サイトは `main` へのマージで <https://minim.shigoto.dev/> に公開されます。手動の公開とCloudflareの設定は [AGENTS.md](AGENTS.md) にあります。
