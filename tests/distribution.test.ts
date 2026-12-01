@@ -52,7 +52,7 @@ test("サイトの本文がminim.mdと一致する", async () => {
       const index = items.length - 1;
       items[index] = (items[index] ?? "") + chunk.text;
     },
-  }).transform(new Response(readFileSync(join(repoRoot, "site/index.html"), "utf8"))).text();
+  }).transform(new Response(readFileSync(join(repoRoot, "index.html"), "utf8"))).text();
   const lines = prompt.trimEnd().split("\n");
   expect(lines.every((line) => line.startsWith("- "))).toBe(true);
   expect(items.map((item) => item.trim())).toEqual(lines.map((line) => line.slice(2)));

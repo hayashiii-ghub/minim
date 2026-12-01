@@ -19,7 +19,8 @@ codex plugin add minim@minim
 
 ## 開発・公開
 
-- 本文の正本は `minim.md`。平易な約束だけを短く保ち、専門スキルや作業手順を足さない。サイト `site/index.html` の本文と、`plugin.json` の `homepage`（公開URL）もこれに揃える。
+- 本文の正本は `minim.md`。平易な約束だけを短く保ち、専門スキルや作業手順を足さない。サイト `index.html` の本文と、`plugin.json` の `homepage`（公開URL）もこれに揃える。
 - 配布情報は `plugin.json`（Agent Plugins形式）、接続は `adapters/codex/hooks/`、生成は `scripts/generate.ts` で編集する。`dist/` と `.agents/plugins/marketplace.json` は生成物なので直接編集しない。
-- 作業はDocker Composeの `dev` で行う（`docker compose run --rm dev bun install --frozen-lockfile` から）。変更後は `bun run generate`、`bun run check`、`bun run test`、`bun run build`。画面は `--service-ports` 付きの `bun run cf:dev` で確かめ、終わったら止める。
-- 公開は `main` へのマージでWorkers Buildsが行う（`minim-site` → `minim.shigoto.dev`、本番のworkers.devは閉じている）。mode省略・`preview` は独自ドメインなしの `minim-site-preview`。手動で公開するときは対象modeで再buildし、`--worker` を明示して `node node_modules/cf/bin/cf deploy --prebuilt` を使う。
+- サイトは直下の `index.html` と `public/` を Vite+（`vite.config.ts`）で組み、cf が `cloudflare.config.ts` を読んで公開する。公開URLはこの2か所に直接書いてあり、テストが `plugin.json` の `homepage` との一致を確かめる。
+- 作業はDocker Composeの `dev` で行う（`docker compose run --rm dev bun install --frozen-lockfile` から）。変更後は `bun run generate`、`bun run check`、`bun run test`、`bun run build`。画面は `--service-ports` 付きの `bun run dev`（`http://localhost:8793`）で確かめ、終わったら止める。
+- 公開は `main` へのマージでWorkers Buildsが行う（`minim-site` → `minim.shigoto.dev`、本番のworkers.devは閉じている）。`--mode preview` は独自ドメインなしの `minim-site-preview`（Viteはmodeを省くとproductionとして組む）。手動で公開するときは対象modeで再buildし、`--worker` を明示して `node node_modules/cf/bin/cf deploy --prebuilt` を使う。

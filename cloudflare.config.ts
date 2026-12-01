@@ -1,8 +1,9 @@
 import { defineConfig } from "cf/config";
 
 export default defineConfig(({ mode }) => {
-  if (mode !== undefined && mode !== "preview" && mode !== "production") {
-    throw new Error("Cloudflare mode must be preview or production");
+  // Viteは開発サーバーをdevelopmentで起動する。preview と同じ独自ドメインなしの設定で動かす。
+  if (mode !== undefined && mode !== "preview" && mode !== "production" && mode !== "development") {
+    throw new Error("Cloudflare mode must be preview, production or development");
   }
 
   return {
