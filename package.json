@@ -9,8 +9,6 @@
     "check": "bun scripts/generate.ts --check && bun run typecheck",
     "test": "bun test",
     "build": "bun site/build.ts",
-    "dev": "bun site/build.ts --serve",
-    "install:cursor": "bun scripts/install-cursor.ts",
     "cf:build": "bun run build && node node_modules/cf/bin/cf build",
     "cf:dev": "bun run build && node node_modules/cf/bin/cf dev",
     "cf:check": "bun run cf:build && node node_modules/cf/bin/cf deploy --prebuilt --worker minim-site-preview --dry-run",
