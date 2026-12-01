@@ -11,12 +11,14 @@ updates:
     cooldown:
       default-days: 3
     groups:
-      # cf と wrangler は版の種類を限らず同じPRにする。development より前で先に一致させる。
+      # cf・Vite+・Cloudflare の Vite プラグインは版の種類を限らず同じPRにする。development より前で先に一致させる。
       cloudflare-toolchain:
         applies-to: version-updates
         patterns:
           - "cf"
-          - "wrangler"
+          - "vite-plus"
+          - "vite"
+          - "@cloudflare/vite-plugin"
       # Bunはdependency-typeの公式対応外のため、devDependencies追加時はこの一覧も更新する。
       development:
         applies-to: version-updates
@@ -24,7 +26,9 @@ updates:
           - "@types/bun"
           - "cf"
           - "typescript"
-          - "wrangler"
+          - "vite-plus"
+          - "vite"
+          - "@cloudflare/vite-plugin"
         update-types: ["minor", "patch"]
       production:
         applies-to: version-updates

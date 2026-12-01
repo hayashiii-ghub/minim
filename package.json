@@ -8,20 +8,24 @@
     "typecheck": "tsc --noEmit",
     "check": "bun scripts/generate.ts --check && bun run typecheck",
     "test": "bun test",
-    "build": "bun site/build.ts",
-    "cf:build": "bun run build && node node_modules/cf/bin/cf build",
-    "cf:dev": "bun run build && node node_modules/cf/bin/cf dev",
-    "cf:check": "bun run cf:build && node node_modules/cf/bin/cf deploy --prebuilt --worker minim-site-preview --dry-run",
-    "cf:build:production": "bun run build && node node_modules/cf/bin/cf build --mode production",
+    "dev": "node node_modules/cf/bin/cf dev",
+    "build": "node node_modules/cf/bin/cf build",
+    "cf:build:production": "node node_modules/cf/bin/cf build --mode production",
+    "cf:check": "node node_modules/cf/bin/cf build --mode preview && node node_modules/cf/bin/cf deploy --prebuilt --mode preview --worker minim-site-preview --dry-run",
     "cf:check:production": "bun run cf:build:production && node node_modules/cf/bin/cf deploy --prebuilt --mode production --worker minim-site --dry-run"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.6",
     "@types/bun": "1.4.5",
     "cf": "1.0.0-rc.6",
     "typescript": "7.0.2",
-    "wrangler": "4.168.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
   },
   "engines": {
     "bun": "1.4.5"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   }
 }
