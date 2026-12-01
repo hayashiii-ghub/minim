@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
-export const repoRoot: string = resolve(import.meta.dir, "..");
+export const repoRoot: string = resolve(import.meta.dirname, "..");
 
 type Plugin = {
   name: string;
@@ -34,20 +34,29 @@ export function outputs(): Map<string, string> {
       files.set(join(codexRoot, "hooks", name), readFileSync(path, "utf8"));
     }
   }
-  files.set(join(repoRoot, ".agents/plugins/marketplace.json"), encode({
-    name: source.name,
-    interface: { displayName: "Minim" },
-    plugins: [{
+  files.set(
+    join(repoRoot, ".agents/plugins/marketplace.json"),
+    encode({
       name: source.name,
-      source: { source: "local", path: "./dist/codex/minim" },
-      policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
-      category: "Productivity",
-    }],
-  }));
+      interface: { displayName: "Minim" },
+      plugins: [
+        {
+          name: source.name,
+          source: { source: "local", path: "./dist/codex/minim" },
+          policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
+          category: "Productivity",
+        },
+      ],
+    }),
+  );
   files.set(join(repoRoot, "dist/cursor/minim/.cursor-plugin/plugin.json"), encode(cursor));
-  files.set(join(repoRoot, "dist/cursor/minim/rules/minim.mdc"),
-    "---\ndescription: " + JSON.stringify(source.description)
-    + "\nalwaysApply: true\n---\n\n" + body);
+  files.set(
+    join(repoRoot, "dist/cursor/minim/rules/minim.mdc"),
+    "---\ndescription: " +
+      JSON.stringify(source.description) +
+      "\nalwaysApply: true\n---\n\n" +
+      body,
+  );
   files.set(join(repoRoot, "dist/cursor/minim/LICENSE"), license);
   return files;
 }
@@ -62,8 +71,10 @@ function main(): void {
   const stale: string[] = [];
   for (const [path, content] of outputs()) {
     if (args[0] === "--check") {
-      if (!statSync(path, { throwIfNoEntry: false })?.isFile()
-          || readFileSync(path, "utf8") !== content) {
+      if (
+        !statSync(path, { throwIfNoEntry: false })?.isFile() ||
+        readFileSync(path, "utf8") !== content
+      ) {
         stale.push(relative(repoRoot, path));
       }
     } else {
