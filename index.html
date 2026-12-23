@@ -35,11 +35,14 @@
         color-scheme: dark;
         background: #111;
         color: #eee;
+        /* 欧文の等幅のあと、各OSの日本語等幅へつなぐ。比例ゴシックは置かない。 */
         font-family:
-          ui-monospace, SFMono-Regular, Menlo, Consolas, "Hiragino Kaku Gothic ProN",
-          "Noto Sans JP", monospace;
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Noto Sans Mono CJK JP",
+          "Noto Sans Mono CJK", "Source Han Mono", "WenQuanYi Micro Hei Mono", "BIZ UDGothic",
+          "MS Gothic", "ＭＳ ゴシック", "Osaka-Mono", "Osaka−等幅", monospace;
         font-size: 16px;
         font-weight: 400;
+        font-variant-ligatures: none;
       }
       * {
         box-sizing: border-box;
@@ -48,18 +51,22 @@
         margin: 0;
       }
       main {
-        max-width: 608px;
-        margin: 80px auto;
+        max-width: 42em;
+        margin: 72px auto 80px;
         padding: 0 24px;
       }
       h1 {
         margin: 0;
         font-size: 16px;
         line-height: 1.8;
-        font-weight: 600;
+        font-weight: 400;
+      }
+      h1::before {
+        content: "# ";
+        color: #8d8d8d;
       }
       .tagline {
-        margin: 4px 0 44px;
+        margin: 4px 0 36px;
         color: #9b9b9b;
         font-size: 14px;
         line-height: 1.8;
@@ -71,20 +78,32 @@
       }
       li {
         position: relative;
-        padding-left: 1.1em;
-        margin: 0 0 24px;
-        line-height: 1.9;
+        padding-left: 1.25em;
+        margin: 0 0 1.15em;
+        line-height: 1.85;
         overflow-wrap: anywhere;
       }
       li::before {
-        content: "-";
+        content: "- ";
         position: absolute;
         left: 0;
+        color: #8d8d8d;
+      }
+      code {
+        font: inherit;
+        color: #f0f0f0;
+        white-space: nowrap;
+      }
+      code::before,
+      code::after {
+        content: "`";
+        color: #8d8d8d;
       }
       footer {
-        margin-top: 48px;
+        margin-top: 40px;
         display: flex;
-        gap: 24px;
+        flex-wrap: wrap;
+        gap: 8px 20px;
         font-size: 14px;
         line-height: 1.8;
       }
@@ -106,13 +125,14 @@
       }
       @media (max-width: 640px) {
         main {
-          margin: 42px auto 56px;
+          margin: 36px auto 56px;
+          padding: 0 18px;
         }
         .tagline {
-          margin-bottom: 32px;
+          margin-bottom: 28px;
         }
         li {
-          margin-bottom: 22px;
+          margin-bottom: 1.05em;
         }
       }
     </style>
@@ -140,13 +160,13 @@
         <li>ユーザーが決めることを、推測で決めない。</li>
         <li>コードのコメントには、コードから読み取れない理由や制約だけを書く。</li>
         <li>
-          ドキュメントは人間用のREADME.mdとエージェント用のAGENTS.mdを基本の2本にし、内容を必要最小限に保つ。それ以外のドキュメントは、作る前に確認を取る。
+          ドキュメントは人間用の<code>README.md</code>とエージェント用の<code>AGENTS.md</code>を基本の2本にし、内容を必要最小限に保つ。それ以外のドキュメントは、作る前に確認を取る。
         </li>
         <li>作業を終えたら、頼まれた範囲の外で何が変わったかを示す。</li>
       </ul>
       <footer>
-        <a href="https://github.com/hayashiii-ghub/minim">GitHub</a
-        ><a href="https://github.com/hayashiii-ghub/minim#使い方">使い方</a>
+        <a href="https://github.com/hayashiii-ghub/minim">[GitHub]</a
+        ><a href="https://github.com/hayashiii-ghub/minim#使い方">[使い方]</a>
       </footer>
     </main>
   </body>
