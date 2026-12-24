@@ -12,6 +12,7 @@ updates:
       default-days: 3
     groups:
       # cf・Vite+・Cloudflare の Vite プラグインは版の種類を限らず同じPRにする。development より前で先に一致させる。
+      # Dependabot は package.json の vite（2か所）を上げられない。Vite+ を上げるPRは、同じ版の core に手で揃えるまで検査に失敗する。
       cloudflare-toolchain:
         applies-to: version-updates
         patterns:

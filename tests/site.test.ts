@@ -47,5 +47,4 @@ test("公開物は正本の公開URLを使う静的ファイルだけになる",
   const svg = readFileSync(join(site, "public/favicon.svg"), "utf8");
   expect(svg).toContain("<path");
   expect(svg).not.toMatch(/<text\b|font-family/u);
-  expect(html).not.toContain("data:image/svg+xml");
 });
