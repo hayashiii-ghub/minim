@@ -51,7 +51,9 @@ test("サイトの本文がminim.mdと一致する", () => {
   const items = [...list.matchAll(/<li>([\s\S]*?)<\/li>/gu)].map((match) => match[1] ?? "");
   const lines = prompt.trimEnd().split("\n");
   expect(lines.every((line) => line.startsWith("- "))).toBe(true);
-  expect(items.map((item) => item.trim())).toEqual(lines.map((line) => line.slice(2)));
+  expect(items.map((item) => item.replace(/<\/?code>/gu, "").trim())).toEqual(
+    lines.map((line) => line.slice(2)),
+  );
 });
 
 test("Cursorの登録先ルールが本文を常時適用する", () => {
