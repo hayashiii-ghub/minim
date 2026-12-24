@@ -1,7 +1,7 @@
 {
   "name": "minim",
   "interface": {
-    "displayName": "Minim"
+    "displayName": "minim"
   },
   "plugins": [
     {

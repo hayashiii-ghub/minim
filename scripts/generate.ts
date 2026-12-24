@@ -38,7 +38,7 @@ export function outputs(): Map<string, string> {
     join(repoRoot, ".agents/plugins/marketplace.json"),
     encode({
       name: source.name,
-      interface: { displayName: "Minim" },
+      interface: { displayName: "minim" },
       plugins: [
         {
           name: source.name,
