@@ -47,127 +47,165 @@
       * {
         box-sizing: border-box;
       }
+      html,
       body {
         margin: 0;
+        min-height: 100%;
       }
-      main {
-        max-width: 42em;
-        margin: 72px auto 80px;
-        padding: 0 24px;
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #111;
       }
-      h1 {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.8;
-        font-weight: 400;
-      }
-      h1::before {
-        content: "# ";
-        color: #8d8d8d;
-      }
-      .tagline {
-        margin: 4px 0 36px;
-        color: #9b9b9b;
+      .filename {
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 8px 16px;
+        border-bottom: 1px solid #2c2c2c;
+        background: #161616;
+        color: #eee;
         font-size: 14px;
-        line-height: 1.8;
+        line-height: 20px;
       }
-      ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+      .buffer {
+        flex: 1 1 auto;
+        padding: 8px 0 16px;
       }
-      li {
-        position: relative;
-        padding-left: 1.25em;
-        margin: 0 0 1.15em;
-        line-height: 1.85;
+      .line {
+        display: grid;
+        grid-template-columns: 3.25em minmax(0, 1fr);
+        align-items: start;
+      }
+      .num {
+        padding: 2px 10px 2px 0;
+        border-right: 1px solid #2c2c2c;
+        color: #6f6f6f;
+        text-align: right;
+        line-height: 1.7;
+        user-select: none;
+      }
+      .src {
+        padding: 2px 16px 2px 14px;
+        line-height: 1.7;
         overflow-wrap: anywhere;
       }
-      li::before {
-        content: "- ";
-        position: absolute;
-        left: 0;
-        color: #8d8d8d;
-      }
-      code {
-        font: inherit;
-        color: #f0f0f0;
-        white-space: nowrap;
-      }
-      code::before,
-      code::after {
-        content: "`";
-        color: #8d8d8d;
-      }
-      footer {
-        margin-top: 40px;
+      .status {
+        flex: 0 0 auto;
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 20px;
-        font-size: 14px;
-        line-height: 1.8;
+        justify-content: space-between;
+        gap: 6px 16px;
+        padding: 7px 16px;
+        border-top: 1px solid #2c2c2c;
+        background: #161616;
+        color: #9b9b9b;
+        font-size: 13px;
+        line-height: 1.5;
       }
       a {
         color: #9b9b9b;
         text-decoration: underline;
-        text-underline-offset: 4px;
+        text-underline-offset: 3px;
       }
       a:hover {
         color: #eee;
       }
       a:focus-visible {
         outline: 2px solid #eee;
-        outline-offset: 5px;
+        outline-offset: 3px;
       }
       ::selection {
         color: #111;
         background: #eee;
       }
       @media (max-width: 640px) {
-        main {
-          margin: 36px auto 56px;
-          padding: 0 18px;
+        .filename,
+        .status {
+          padding-left: 10px;
+          padding-right: 10px;
         }
-        .tagline {
-          margin-bottom: 28px;
+        .line {
+          grid-template-columns: 2.6em minmax(0, 1fr);
         }
-        li {
-          margin-bottom: 1.05em;
+        .num {
+          padding-right: 8px;
+        }
+        .src {
+          padding-right: 10px;
+          padding-left: 10px;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>minim</h1>
-      <p class="tagline" lang="en">UI with agents.</p>
-      <ul aria-label="minimのプロンプト">
-        <li>
+    <header class="filename">minim.md</header>
+    <main class="buffer" aria-label="minim.md">
+      <div class="line">
+        <div class="num">1</div>
+        <div class="src">
+          -
           返答の冒頭に、絵文字と内容をひと言で表す言葉を、この順で1行に置く。作業が続くときは、数えられる進み具合だけをその行の末尾に添える。本文との間に空行を入れる。
-        </li>
-        <li>
+        </div>
+      </div>
+      <div class="line">
+        <div class="num">2</div>
+        <div class="src">
+          -
           作業途中の報告を除き、返答の最後に次の行動を必ず選択肢で示す。選択肢は必要な数だけ、最大5つまでにする。テキストではA（あ）、I（い）、U（う）、E（え）、O（お）で示す。
-        </li>
-        <li>作業の過程を知らない相手にも伝わるよう、平易な言葉で説明する。</li>
-        <li>確かめたことと推測を分けて書く。言い切った内容が違っていたら、すぐに認めて直す。</li>
-        <li>常に依頼の目的を意識し、今の作業がそこから逸れていないか確かめる。</li>
-        <li>
+        </div>
+      </div>
+      <div class="line">
+        <div class="num">3</div>
+        <div class="src">- 作業の過程を知らない相手にも伝わるよう、平易な言葉で説明する。</div>
+      </div>
+      <div class="line">
+        <div class="num">4</div>
+        <div class="src">
+          - 確かめたことと推測を分けて書く。言い切った内容が違っていたら、すぐに認めて直す。
+        </div>
+      </div>
+      <div class="line">
+        <div class="num">5</div>
+        <div class="src">- 常に依頼の目的を意識し、今の作業がそこから逸れていないか確かめる。</div>
+      </div>
+      <div class="line">
+        <div class="num">6</div>
+        <div class="src">
+          -
           手を動かす前に、今ある実装や仕組み、手順を確かめ、それに沿って進める。ほかの人も使う環境では必ず守る。
-        </li>
-        <li>
+        </div>
+      </div>
+      <div class="line">
+        <div class="num">7</div>
+        <div class="src">
+          -
           手順で足りないときに、回避策を重ねない。2つ目の回避策が要りそうなら手を止め、ユーザーに相談する。
-        </li>
-        <li>ユーザーが決めることを、推測で決めない。</li>
-        <li>コードのコメントには、コードから読み取れない理由や制約だけを書く。</li>
-        <li>
-          ドキュメントは人間用の<code>README.md</code>とエージェント用の<code>AGENTS.md</code>を基本の2本にし、内容を必要最小限に保つ。それ以外のドキュメントは、作る前に確認を取る。
-        </li>
-        <li>作業を終えたら、頼まれた範囲の外で何が変わったかを示す。</li>
-      </ul>
-      <footer>
-        <a href="https://github.com/hayashiii-ghub/minim">[GitHub]</a
-        ><a href="https://github.com/hayashiii-ghub/minim#使い方">[使い方]</a>
-      </footer>
+        </div>
+      </div>
+      <div class="line">
+        <div class="num">8</div>
+        <div class="src">- ユーザーが決めることを、推測で決めない。</div>
+      </div>
+      <div class="line">
+        <div class="num">9</div>
+        <div class="src">- コードのコメントには、コードから読み取れない理由や制約だけを書く。</div>
+      </div>
+      <div class="line">
+        <div class="num">10</div>
+        <div class="src">
+          -
+          ドキュメントは人間用のREADME.mdとエージェント用のAGENTS.mdを基本の2本にし、内容を必要最小限に保つ。それ以外のドキュメントは、作る前に確認を取る。
+        </div>
+      </div>
+      <div class="line">
+        <div class="num">11</div>
+        <div class="src">- 作業を終えたら、頼まれた範囲の外で何が変わったかを示す。</div>
+      </div>
     </main>
+    <footer class="status">
+      <span>Markdown · UTF-8 · 11 lines</span>
+      <a href="https://github.com/hayashiii-ghub/minim">GitHub</a>
+    </footer>
   </body>
 </html>

@@ -47,13 +47,12 @@ test("正本から生成される配布物がバイト単位で一致する", ()
 
 test("サイトの本文がminim.mdと一致する", () => {
   const html = readFileSync(join(repoRoot, "index.html"), "utf8");
-  const list = html.match(/<ul aria-label="minimのプロンプト">([\s\S]*?)<\/ul>/u)?.[1] ?? "";
-  const items = [...list.matchAll(/<li>([\s\S]*?)<\/li>/gu)].map((match) => match[1] ?? "");
+  const items = [...html.matchAll(/<div class="src">([\s\S]*?)<\/div>/gu)].map(
+    (match) => match[1] ?? "",
+  );
   const lines = prompt.trimEnd().split("\n");
   expect(lines.every((line) => line.startsWith("- "))).toBe(true);
-  expect(items.map((item) => item.replace(/<\/?code>/gu, "").trim())).toEqual(
-    lines.map((line) => line.slice(2)),
-  );
+  expect(items.map((item) => item.replace(/\s+/gu, " ").trim())).toEqual(lines);
 });
 
 test("Cursorの登録先ルールが本文を常時適用する", () => {
