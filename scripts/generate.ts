@@ -10,28 +10,53 @@ type Plugin = {
   [key: string]: unknown;
 };
 
+export function skillFiles(directory: string): string[] {
+  return readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name !== ".DS_Store")
+    .map((entry) => relative(directory, join(entry.parentPath, entry.name)))
+    .sort();
+}
+
 export function outputs(): Map<string, string> {
   const source = JSON.parse(readFileSync(join(repoRoot, "plugin.json"), "utf8")) as Plugin;
   const common = Object.fromEntries(
     Object.entries(source).filter(([key]) => key !== "$schema" && key !== "extensions"),
   );
-  const codex = { ...common, ...source.extensions?.["com.openai.codex"] };
-  const cursor = { ...common, rules: "./rules/" };
+  const codex = { ...common, skills: "./skills/", ...source.extensions?.["com.openai.codex"] };
+  const cursor = { ...common, rules: "./rules/", skills: "./skills/" };
   const body = readFileSync(join(repoRoot, "minim.md"), "utf8");
   if (!body.trim()) throw new Error("minim.mdが空です");
   const encode = (data: unknown): string => JSON.stringify(data, null, 2) + "\n";
   const codexRoot = join(repoRoot, "dist/codex/minim");
+  const claudeRoot = join(repoRoot, "dist/claude/minim");
+  const cursorRoot = join(repoRoot, "dist/cursor/minim");
+  const agyRoot = join(repoRoot, "dist/agy/minim");
   const license = readFileSync(join(repoRoot, "LICENSE"), "utf8");
   const files = new Map<string, string>([
     [join(codexRoot, ".codex-plugin/plugin.json"), encode(codex)],
     [join(codexRoot, "minim.md"), body],
-    [join(codexRoot, "LICENSE"), license],
+    [join(claudeRoot, ".claude-plugin/plugin.json"), encode(common)],
+    [join(claudeRoot, "minim.md"), body],
+    [join(agyRoot, "plugin.json"), encode(common)],
+    [join(agyRoot, "rules/AGENTS.md"), body],
   ]);
+
+  for (const root of [codexRoot, claudeRoot, cursorRoot, agyRoot]) {
+    files.set(join(root, "LICENSE"), license);
+    for (const path of skillFiles(join(repoRoot, "skills"))) {
+      files.set(join(root, "skills", path), readFileSync(join(repoRoot, "skills", path), "utf8"));
+    }
+  }
 
   for (const name of readdirSync(join(repoRoot, "adapters/codex/hooks")).sort()) {
     const path = join(repoRoot, "adapters/codex/hooks", name);
     if (statSync(path, { throwIfNoEntry: false })?.isFile()) {
-      files.set(join(codexRoot, "hooks", name), readFileSync(path, "utf8"));
+      const hook = readFileSync(path, "utf8");
+      files.set(join(codexRoot, "hooks", name), hook);
+      files.set(
+        join(claudeRoot, "hooks", name),
+        hook.replaceAll("${PLUGIN_ROOT}", "${CLAUDE_PLUGIN_ROOT}"),
+      );
     }
   }
   files.set(
@@ -49,15 +74,29 @@ export function outputs(): Map<string, string> {
       ],
     }),
   );
-  files.set(join(repoRoot, "dist/cursor/minim/.cursor-plugin/plugin.json"), encode(cursor));
   files.set(
-    join(repoRoot, "dist/cursor/minim/rules/minim.mdc"),
+    join(repoRoot, ".claude-plugin/marketplace.json"),
+    encode({
+      name: source.name,
+      description: source.description,
+      owner: source.author,
+      plugins: [
+        {
+          name: source.name,
+          source: "./dist/claude/minim",
+          description: source.description,
+        },
+      ],
+    }),
+  );
+  files.set(join(cursorRoot, ".cursor-plugin/plugin.json"), encode(cursor));
+  files.set(
+    join(cursorRoot, "rules/minim.mdc"),
     "---\ndescription: " +
       JSON.stringify(source.description) +
       "\nalwaysApply: true\n---\n\n" +
       body,
   );
-  files.set(join(repoRoot, "dist/cursor/minim/LICENSE"), license);
   return files;
 }
 

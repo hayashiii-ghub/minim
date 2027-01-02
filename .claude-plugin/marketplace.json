@@ -1,0 +1,14 @@
+{
+  "name": "minim",
+  "description": "少ない入力と読みやすい返答で、AIとの会話を進めるプラグイン。",
+  "owner": {
+    "name": "hayashiii-ghub"
+  },
+  "plugins": [
+    {
+      "name": "minim",
+      "source": "./dist/claude/minim",
+      "description": "少ない入力と読みやすい返答で、AIとの会話を進めるプラグイン。"
+    }
+  ]
+}
