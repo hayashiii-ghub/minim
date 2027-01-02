@@ -91,7 +91,7 @@ Rexでの命令。ほかの操作は、Rex公式のスキル`rex`を読む。
    - 動画や文書：保管先のクラウド側にあり、大きさが手元と同じ。
 2. ここにしか無い物を探す。写しの中で次を打ち、1で確かめた枝と、ほかの仕事の枝の分を除いて、何か出たら止まる。Gitの外にある原本や文書も見る。確認の画像、ログ、組み立てた物は捨ててよい。
    ```sh
-   git status --porcelain -uall --ignored | grep -vE '^!! "?(.*/)?(node_modules|\.build|dist|\.next|\.venv)/'
+   git status --porcelain -uall --ignored | grep -vE '^!! "?(.*/)?(node_modules|\.build|dist|\.next|\.venv|\.cloudflare/(output|types))/'
    git log --oneline --branches HEAD --not --remotes
    git stash list
    ```
