@@ -91,10 +91,17 @@ Rexでの命令。ほかの操作は、Rex公式のスキル`rex`を読む。
    - 動画や文書：保管先のクラウド側にあり、大きさが手元と同じ。
 2. ここにしか無い物を探す。写しの中で次を打ち、1で確かめた枝と、ほかの仕事の枝の分を除いて、何か出たら止まる。Gitの外にある原本や文書も見る。確認の画像、ログ、組み立てた物は捨ててよい。
    ```sh
-   git status --porcelain -uall --ignored | grep -vE '^!! "?(.*/)?(node_modules|\.build|dist|\.next|\.venv)/'
+   git status --porcelain -uall --ignored | grep -vE '^!! "?(.*/)?(node_modules|\.build|dist|\.next|\.venv|\.cloudflare/(output|types))/'
    git log --oneline --branches HEAD --not --remotes
    git stash list
    ```
-3. Dockerを使ったなら、箱を消す。写しの中で`docker compose config | head -1`を打ち、箱の名前が写しのフォルダ名と違えば止まる。volume（`docker compose config --volumes`に出る）の中身が、落とし直せる部品だけと言い切れないときも止まる。どちらもよければ`docker compose down -v`。中身が落とし直せる部品だけなら、元に戻せない削除でも、本人に聞き直さなくてよい。案件の本体では打たない。
-4. 作業用のフォルダの外へ出て、フォルダをゴミ箱へ移す（macOSは`trash <作業用のフォルダ>`）。そのあと、写しごとに`git -C <本体> worktree remove <写しがあった場所>`で登録を消す。順番を逆にしない。先に登録を消すと、Gitが無視しているファイルが、警告なしにすぐ消える。
+3. Dockerを使ったなら、箱を消す。写しの中で`docker compose config | head -1`を打ち、箱の名前が写しのフォルダ名と違えば止まる。volume（`docker compose config --volumes`に出る）の中身が、落とし直せる部品だけと言い切れないときも止まる。中身は次で見る（読むだけ。部品のフォルダは名前だけ出る）。名前が出ないvolumeがあれば止まる。
+   ```sh
+   for v in $(docker volume ls -q --filter label=com.docker.compose.project=<写しのフォルダ名>); do
+     echo $v
+     docker run --rm --pull never --network none -u 0 --entrypoint find --mount type=volume,src=$v,dst=/v/$v,readonly <手元にあるimage> /v \( -name '*node_modules' -o -name .bun -o -path '*/.cache/*' -o -name .npm \) -prune -print -o ! -type d -print
+   done
+   ```
+   どちらもよければ`docker compose down -v`。中身が落とし直せる部品だけなら、元に戻せない削除でも、本人に聞き直さなくてよい。案件の本体では打たない。
+4. 作業用のフォルダの外へ出て、フォルダをゴミ箱へ移す（macOSは`trash <作業用のフォルダ>`）。そのあと、写しごとに`git -C <本体> worktree remove <写しがあった場所>`で登録を消す。順番を逆にしない。先に登録を消すと、Gitが無視しているファイルが、警告なしにすぐ消える。最後に、1で`MERGED`を確かめ、`git -C <本体> rev-parse <枝>`も`headRefOid`と同じ枝だけを、`git -C <本体> branch -D <枝>`で消す（squashでマージした枝は、`-d`では断られることがある）。
 5. 結果を返す。タブは、開いた側が閉じる。
